@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Senses & WordNet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SEMANTIC PROCESSING</span>
+    </div>
+
+    <h1>Word Senses &amp; WordNet</h1>
+    <p>
+        Quick recap, then 10 tasks from easy to hard.
+    </p>
+</header>
+
+<main>
+
+    <!-- ===== QUICK RECAP (clue cards) ===== -->
+    <section class="section">
+        <p class="section-label">QUICK RECAP</p>
+        <div class="concept-card learn-card">
+            <div class="clue-grid">
+                <div class="part part-n"><div class="pname">Sense</div><div class="pex">bank</div><p>One meaning of a word: river side, or money institution.</p></div>
+                <div class="part part-t"><div class="pname">Polysemy</div><div class="pex">mouth</div><p>Related senses: of a person, of a river.</p></div>
+                <div class="part part-s"><div class="pname">Homonymy</div><div class="pex">bat</div><p>Unrelated senses: animal, club.</p></div>
+                <div class="part part-r"><div class="pname">Synset</div><div class="pex">{car, auto, automobile}</div><p>Words that share one meaning, with a gloss.</p></div>
+                <div class="part part-n"><div class="pname">Relations</div><div class="pex">dog → canine → carnivore</div><p>Hypernym: more general. Hyponym: more specific. Meronym: part of (bumper → car). Antonym: opposite.</p></div>
+                <div class="part part-t"><div class="pname">Path similarity</div><div class="pex">1 ÷ (links + 1)</div><p>dog and canine: 1 link, so 1 ÷ 2 = 0.5.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Click the clue words</h2>
+            <p>
+                In "He opened an account at the bank", click the words that show what <strong>bank</strong> means.
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>Word Senses &amp; WordNet Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

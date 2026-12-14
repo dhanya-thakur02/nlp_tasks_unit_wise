@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WavLM & Self-Supervised Speech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SPEECH PROCESSING</span>
+    </div>
+
+    <h1>WavLM & Self-Supervised Speech</h1>
+</header>
+
+<main>
+
+    <!-- ===== QUICK RECAP (clue cards) ===== -->
+    <section class="section">
+        <p class="section-label">QUICK RECAP</p>
+        <div class="concept-card learn-card">
+            <div class="clue-grid">
+                <div class="part part-n"><div class="pname">Masked prediction</div><div class="pex">predict pseudo-labels</div><p>HuBERT-style: hide frames, predict their cluster IDs.</p></div>
+                <div class="part part-t"><div class="pname">Denoising</div><div class="pex">add noise or a 2nd speaker</div><p>The input is corrupted, the targets come from the clean speech.</p></div>
+                <div class="part part-s"><div class="pname">Utterance mixing</div><div class="pex">overlap another utterance</div><p>Helps with speaker tasks and overlapping speech.</p></div>
+                <div class="part part-r"><div class="pname">Gated position bias</div><div class="pex">relative position + gates</div><p>Helps the Transformer follow frame order.</p></div>
+                <div class="part part-n"><div class="pname">SUPERB</div><div class="pex">content · speaker · semantics · emotion</div><p>One shared model, tested on many tasks.</p></div>
+                <div class="part part-t"><div class="pname">WER</div><div class="pex">(S + D + I) ÷ N</div><p>Substitutions, deletions and insertions over reference words.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Corrupting the input</h2>
+            <p>
+                WavLM makes some training inputs harder on purpose. Click the two ways it does this.
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>WavLM Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

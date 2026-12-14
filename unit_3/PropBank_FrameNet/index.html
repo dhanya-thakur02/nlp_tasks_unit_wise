@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predicate-Argument Structure &amp; Thematic Roles</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SEMANTIC PROCESSING</span>
+    </div>
+
+    <h1>Predicate-Argument Structure &amp; Thematic Roles</h1>
+</header>
+
+<main>
+
+    <!-- ===== QUICK RECAP (clue cards) ===== -->
+    <section class="section">
+        <p class="section-label">QUICK RECAP</p>
+        <div class="concept-card learn-card">
+            <div class="clue-grid">
+                <div class="part part-n"><div class="pname">Predicate</div><div class="pex">opened, gave, sent</div><p>The word that names the event or action.</p></div>
+                <div class="part part-t"><div class="pname">Argument</div><div class="pex">who · what · to whom</div><p>A participant in the event.</p></div>
+                <div class="part part-s"><div class="pname">Agent</div><div class="pex">[Maya] opened the door</div><p>The doer of the action.</p></div>
+                <div class="part part-r"><div class="pname">Theme / Patient</div><div class="pex">Maya opened [the door]</div><p>The thing moved, changed or affected.</p></div>
+                <div class="part part-n"><div class="pname">More roles</div><div class="pex">Recipient · Instrument · Location</div><p>Also Source (from) and Goal (to).</p></div>
+                <div class="part part-t"><div class="pname">Role ≠ grammar</div><div class="pex">The door opened</div><p>Same role even when the sentence form changes (active, passive).</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Find the predicate and the Agent</h2>
+            <p>
+                In "Maya opened the door", click the <strong>predicate</strong> and the <strong>Agent</strong> (the doer).
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>Predicate-Argument &amp; Roles Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

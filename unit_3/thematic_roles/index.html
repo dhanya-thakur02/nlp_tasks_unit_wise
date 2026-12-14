@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropBank &amp; FrameNet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SEMANTIC PROCESSING</span>
+    </div>
+
+    <h1>PropBank &amp; FrameNet</h1>
+</header>
+
+<main>
+
+    <!-- ===== QUICK RECAP (clue cards) ===== -->
+    <section class="section">
+        <p class="section-label">QUICK RECAP</p>
+        <div class="concept-card learn-card">
+            <div class="clue-grid">
+                <div class="part part-n"><div class="pname">PropBank</div><div class="pex">Arg0 · Arg1 · Arg2</div><p>Numbered roles, defined for each verb sense (e.g. give.01).</p></div>
+                <div class="part part-t"><div class="pname">Arg0 / Arg1</div><div class="pex">doer / thing affected</div><p>Proto-agent and proto-patient. Arg2 and above depend on the verb.</p></div>
+                <div class="part part-s"><div class="pname">ArgM</div><div class="pex">TMP · LOC · MNR</div><p>Modifiers that fit any verb: time, place, manner.</p></div>
+                <div class="part part-r"><div class="pname">FrameNet</div><div class="pex">frame → frame elements</div><p>Named roles shared by a whole scene.</p></div>
+                <div class="part part-n"><div class="pname">Frame example</div><div class="pex">Commerce_buy</div><p>Buyer · Goods · Seller · Money</p></div>
+                <div class="part part-t"><div class="pname">Lexical unit</div><div class="pex">buy, purchase</div><p>A word that evokes a frame.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Find Arg0 and Arg1</h2>
+            <p>
+                In "Asha bought a laptop yesterday", click the <strong>Arg0</strong> (the buyer) and the <strong>Arg1</strong> (the thing bought).
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>PropBank &amp; FrameNet Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

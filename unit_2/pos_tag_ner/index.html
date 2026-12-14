@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Tagging &amp; NER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SYNTACTIC PROCESSING</span>
+    </div>
+
+    <h1>POS Tagging &amp; NER</h1>
+    <p>
+        Learn how a computer labels the words in a sentence. POS tags say what job each word does,
+        and named entity tags find the names of people, places and organizations.
+        Read the three short explanations, try the warm-up, then complete the 10 tasks
+        (match the column, select all that apply, and multiple choice), which go from easy to hard.
+    </p>
+</header>
+
+<main>
+
+    <!-- ===== LEARN 1: POS TAGGING ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: POS TAGGING</p>
+        <div class="concept-card learn-card">
+            <h2>POS tagging: what job does each word do?</h2>
+            <p>
+                Every word in a sentence has a job. Some name things, some show actions, some describe.
+                A <strong>POS (part-of-speech) tag</strong> is a short code for that job, and a tagger gives every word one tag.
+            </p>
+
+            <div class="tagged" aria-label="Example: The small dog barks loudly, with a POS tag under each word">
+                <span class="tok"><span class="w">The</span><span class="t">DT</span></span>
+                <span class="tok"><span class="w">small</span><span class="t">JJ</span></span>
+                <span class="tok"><span class="w">dog</span><span class="t">NN</span></span>
+                <span class="tok"><span class="w">barks</span><span class="t">VBZ</span></span>
+                <span class="tok"><span class="w">loudly</span><span class="t">RB</span></span>
+            </div>
+
+            <div class="tagkey">
+                <span><b>NN</b> noun: dog, table</span>
+                <span><b>NNP</b> proper noun: Microsoft, Paris</span>
+                <span><b>VB</b> verb: eat, run</span>
+                <span><b>JJ</b> adjective: small, lazy</span>
+                <span><b>RB</b> adverb: loudly, quickly</span>
+                <span><b>DT</b> determiner: the, a</span>
+                <span><b>IN</b> preposition: in, over</span>
+                <span><b>VBZ / VBD</b> verb: barks / barked</span>
+            </div>
+
+            <p class="tip">
+                <strong>Tip:</strong> the same word can get different tags. <em>book</em> is a verb in "Please book a table"
+                but a noun in "a good book", so a tagger has to read the words around it.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== LEARN 2: NAMED ENTITIES ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: NAMED ENTITIES</p>
+        <div class="concept-card learn-card">
+            <h2>NER: find the names of real things</h2>
+            <p>
+                A <strong>named entity</strong> is the name of one specific person, place, organization, date or amount.
+                <strong>Named entity recognition (NER)</strong> finds these names in text and labels each with its type.
+                Ordinary words such as "company" or "city" are not named entities.
+            </p>
+
+            <p class="ents" aria-label="Example: Satya Nadella is a person, Microsoft is an organization, Hyderabad is a location">
+                <span class="ent ent-per">Satya Nadella<small>PER</small></span> leads
+                <span class="ent ent-org">Microsoft<small>ORG</small></span> in
+                <span class="ent ent-loc">Hyderabad<small>LOC</small></span>
+            </p>
+
+            <div class="tagkey">
+                <span><b>PER</b> person: Marie Curie</span>
+                <span><b>ORG</b> organization: Google</span>
+                <span><b>LOC</b> location: Mumbai</span>
+                <span><b>DATE</b> date: 15 August</span>
+                <span><b>MONEY</b> amount: $50</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LEARN 3: BIO TAGS ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: BIO TAGS</p>
+        <div class="concept-card learn-card">
+            <h2>BIO tags: marking names one word at a time</h2>
+            <p>
+                A computer labels one word at a time, but a name can be several words, like "New York".
+                BIO tags handle this with just three labels:
+            </p>
+
+            <div class="bio-three">
+                <div class="bio-box bio-b"><div class="big">B</div><div class="name">Begin</div><p>The first word of a name</p></div>
+                <div class="bio-box bio-i"><div class="big">I</div><div class="name">Inside</div><p>Any later word of the same name</p></div>
+                <div class="bio-box bio-o"><div class="big">O</div><div class="name">Outside</div><p>Not part of any name</p></div>
+            </div>
+
+            <p>
+                After <b>B-</b> or <b>I-</b> comes the type. <b>B-PER</b> means "the first word of a person's name"
+                and <b>I-LOC</b> means "a later word of a location's name".
+            </p>
+
+            <div class="bio-demo" aria-label="Example: Barack Obama visited New York, with a BIO tag under each word">
+                <div class="bio-row">
+                    <div class="w">Barack</div><div class="w">Obama</div><div class="w">visited</div><div class="w">New</div><div class="w">York</div>
+                </div>
+                <div class="bio-row">
+                    <div class="tg b">B-PER</div><div class="tg i">I-PER</div><div class="tg o">O</div><div class="tg b">B-LOC</div><div class="tg i">I-LOC</div>
+                </div>
+                <div class="bio-row">
+                    <div class="span ent-per" style="grid-column: 1 / span 2">one person</div>
+                    <div></div>
+                    <div class="span ent-loc" style="grid-column: 4 / span 2">one location</div>
+                </div>
+            </div>
+
+            <h3 class="learn-sub">Why do we need B and I?</h3>
+            <p>
+                They show where one name ends and the next begins. Two cities side by side get two B tags.
+                One city with two words gets B then I.
+            </p>
+            <div class="bio-compare">
+                <div>
+                    <div class="tagged small">
+                        <span class="tok"><span class="w">Paris</span><span class="t b">B-LOC</span></span>
+                        <span class="tok"><span class="w">Berlin</span><span class="t b">B-LOC</span></span>
+                    </div>
+                    <p class="cap">two cities</p>
+                </div>
+                <div>
+                    <div class="tagged small">
+                        <span class="tok"><span class="w">New</span><span class="t b">B-LOC</span></span>
+                        <span class="tok"><span class="w">York</span><span class="t i">I-LOC</span></span>
+                    </div>
+                    <p class="cap">one city</p>
+                </div>
+            </div>
+
+            <h3 class="learn-sub">How to tag any word: ask three questions</h3>
+            <ol class="steps">
+                <li>Is the word part of a name? <strong>No</strong>, so it is <b>O</b>.</li>
+                <li>Is it the first word of that name? <strong>Yes</strong>, so it is <b>B-</b> plus the type.</li>
+                <li>Otherwise it continues the name, so it is <b>I-</b> plus the type.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Click the words that are part of a named entity</h2>
+            <p>
+                A named entity is the name of a specific person, place, organization, date and so on. Click every word that is part of one in
+                "Marie Curie was born in Warsaw", then check your selection. Click a selected word again to deselect it.
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>POS Tagging &amp; NER Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

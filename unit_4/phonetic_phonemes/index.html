@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phonetics &amp; Phonemes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SPEECH PROCESSING</span>
+    </div>
+
+    <h1>Phonetics &amp; Phonemes</h1>
+</header>
+
+<main>
+
+    <!-- ===== QUICK RECAP (clue cards) ===== -->
+    <section class="section">
+        <p class="section-label">QUICK RECAP</p>
+        <div class="concept-card learn-card">
+            <div class="clue-grid">
+                <div class="part part-n"><div class="pname">Phoneme</div><div class="pex">/p/ vs /b/: pat, bat</div><p>Smallest sound that can change a word.</p></div>
+                <div class="part part-t"><div class="pname">Allophone</div><div class="pex">[pʰ]in · [p]spin</div><p>Same phoneme, different pronunciation.</p></div>
+                <div class="part part-s"><div class="pname">Place</div><div class="pex">lips · ridge · velum</div><p>Where the sound is made (bilabial, alveolar, velar).</p></div>
+                <div class="part part-r"><div class="pname">Manner · voicing</div><div class="pex">stop · fricative · nasal</div><p>How air is treated, and whether the folds vibrate.</p></div>
+                <div class="part part-n"><div class="pname">Vowels</div><div class="pex">height · backness · rounding</div><p>Where the tongue sits: /i/ high front, /u/ high back.</p></div>
+                <div class="part part-t"><div class="pname">ARPAbet</div><div class="pex">SH IH P = ship</div><p>Plain-letter phoneme codes, used by computers.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Spot the minimal pair</h2>
+            <p>
+                Which two of these words differ <strong>only in voicing</strong>, a voiced versus voiceless first sound? Click both.
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>Phonetics &amp; Phonemes Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRL Pipeline &amp; Evaluation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SEMANTIC PROCESSING</span>
+    </div>
+
+    <h1>SRL Pipeline &amp; Evaluation</h1>
+</header>
+
+<main>
+
+    <!-- ===== QUICK RECAP (clue cards) ===== -->
+    <section class="section">
+        <p class="section-label">QUICK RECAP</p>
+        <div class="concept-card learn-card">
+            <div class="clue-grid">
+                <div class="part part-n"><div class="pname">Task</div><div class="pex">who did what to whom</div><p>Find each predicate, then label its arguments.</p></div>
+                <div class="part part-t"><div class="pname">Pipeline</div><div class="pex">predicate → identify → classify</div><p>Then choose labels that fit together.</p></div>
+                <div class="part part-s"><div class="pname">Features</div><div class="pex">path · phrase type · head word</div><p>Clues from the parse, e.g. NP↑VP↓VBD.</p></div>
+                <div class="part part-r"><div class="pname">BIO tags</div><div class="pex">B-ARG0 · I-ARG1 · O</div><p>Begin, inside, outside. Neural SRL tags every word.</p></div>
+                <div class="part part-n"><div class="pname">Strict match</div><div class="pex">span + label</div><p>A predicted argument counts only if both are right.</p></div>
+                <div class="part part-t"><div class="pname">Scores</div><div class="pex">P · R · F1</div><p>P = correct ÷ predicted, R = correct ÷ gold.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Find the predicate</h2>
+            <p>
+                In "Meera ate fresh fruit today", click the <strong>predicate</strong>, the word that names the event.
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>SRL Pipeline &amp; Evaluation Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

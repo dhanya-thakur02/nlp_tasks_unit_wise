@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopword Identification & Removal — Deep Dive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">TEXT PREPROCESSING</span>
+    </div>
+
+    <h1>Stopword Identification & Removal <span>— Deep Dive</span></h1>
+    <p>
+        Learn how NLP systems identify common words that may carry less useful
+        information for a particular task, and practice identifying them interactively.
+    </p>
+</header>
+
+<main>
+    <section class="section">
+        <p class="section-label">WHAT ARE STOPWORDS?</p>
+        <div class="concept-card">
+            <h2>The idea: identify words that may add little task-specific information</h2>
+            <p>
+                <strong>Stopwords</strong> are common words such as
+                <strong>the, is, a, an, in, on, and</strong> that are often removed
+                during NLP preprocessing when they are not useful for the task.
+                The exact list depends on the language, dataset, and application.
+            </p>
+
+            <div class="flow">
+                <div class="flow-box input-box">
+                    <strong>Input Sentence</strong>
+                    <span>"The student is reading a book in the library."</span>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="flow-box identify-box">
+                    <strong>Identify Stopwords</strong>
+                    <div class="demo-tokens">
+                        <span class="stopword">The</span><span>student</span><span class="stopword">is</span>
+                        <span>reading</span><span class="stopword">a</span><span>book</span>
+                        <span class="stopword">in</span><span class="stopword">the</span><span>library</span>
+                    </div>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="flow-box token-box">
+                    <strong>After Removal</strong>
+                    <div class="tokens">
+                        <span>student</span><span>reading</span><span>book</span><span>library</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WHY REMOVE THEM?</p>
+        <div class="concept-card">
+            <h2>It can make text representation more focused</h2>
+            <p>
+                Removing stopwords can reduce the number of tokens and help some
+                traditional NLP tasks focus on content-bearing words. However,
+                stopword removal is <strong>not always appropriate</strong>.
+                Words such as <strong>"not"</strong> can change meaning, so preprocessing
+                choices should depend on the task.
+            </p>
+            <div class="mini-grid">
+                <div class="mini-card"><strong>Before</strong><span>The movie is not good.</span></div>
+                <div class="mini-card warning"><strong>Think!</strong><span>Removing "not" can change the meaning.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">TRY IT YOURSELF</p>
+        <div class="concept-card interactive-card">
+            <h2>Click the Stopwords</h2>
+            <p>
+                Click the words you think are stopwords. Then check your selection.
+                Click a selected word again to deselect it.
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>Select the Stopwords</h2>
+                    <p class="task-instruction">
+                        Click every word that you think is a stopword. You do not need to type anything.
+                    </p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of 5</div>
+            </div>
+
+            <div class="instruction-box">
+                <strong>How to answer</strong>
+                <p>Tap/click the small word boxes that are stopwords. Selected boxes will change colour.</p>
+                <div class="example-answer">
+                    <span>Tip:</span>
+                    <code>the</code> <code>is</code> <code>a</code> are common examples — but always think about the task.
+                </div>
+            </div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div class="task-word-area" id="taskWords"></div>
+            <div class="selection-status" id="selectionStatus">0 words selected</div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

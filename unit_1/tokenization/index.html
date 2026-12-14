@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tokenization — Deep Dive</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+
+        <div class="tags">
+            <span class="badge">NLP SERIES</span>
+            <span class="category">LEXICAL PROCESSING</span>
+        </div>
+
+        <h1>
+            Tokenization
+            <span>— Deep Dive</span>
+        </h1>
+
+        <p>
+            Discover how Natural Language Processing breaks raw text
+            into smaller meaningful units called tokens — the first
+            step in helping computers understand human language.
+        </p>
+
+    </header>
+
+
+    <main>
+
+        <!-- WHAT IS TOKENIZATION -->
+
+        <section class="section">
+
+            <p class="section-label">
+                WHAT IS TOKENIZATION?
+            </p>
+
+            <div class="concept-card">
+
+                <h2>
+                    The fundamental idea: break text into pieces
+                </h2>
+
+                <p>
+                    Tokenization is the process of breaking a piece of
+                    text into smaller units called <strong>tokens</strong>.
+                    These tokens can be words, punctuation marks,
+                    sentences, characters, or subwords depending on
+                    the tokenizer being used.
+                </p>
+
+                <div class="flow">
+
+                    <div class="flow-box input-box">
+
+                        <strong>Input Sentence</strong>
+
+                        <span>
+                            "NLP makes computers understand language."
+                        </span>
+
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box tokenizer-box">
+
+                        <strong>Tokenizer</strong>
+
+                        <span>
+                            Split text into smaller units
+                        </span>
+
+                    </div>
+
+                    <div class="arrow">↓</div>
+
+                    <div class="flow-box token-box">
+
+                        <strong>Tokens</strong>
+
+                        <div class="tokens">
+                            <span>NLP</span>
+                            <span>makes</span>
+                            <span>computers</span>
+                            <span>understand</span>
+                            <span>language</span>
+                            <span>.</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRY IT YOURSELF -->
+
+        <section class="section">
+
+            <p class="section-label">
+                TRY IT YOURSELF
+            </p>
+
+            <div class="concept-card interactive-card">
+
+                <h2>
+                    Tokenize Your Own Sentence
+                </h2>
+
+                <p>
+                    Enter any sentence and see how it gets divided
+                    into individual tokens.
+                </p>
+
+                <input
+                    type="text"
+                    id="userSentence"
+                    placeholder="Type a sentence here..."
+                >
+
+                <button onclick="tokenizeText()">
+                    Tokenize
+                </button>
+
+                <div
+                    id="tokenOutput"
+                    class="output"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK BASED ASSESSMENT -->
+
+        <section class="section">
+
+            <p class="section-label">
+                YOUR TASK
+            </p>
+
+            <div class="concept-card task-card">
+
+                <div class="task-header">
+
+                    <div>
+
+                        <h2>
+                            Can You Tokenize This?
+                        </h2>
+
+                        <p class="task-instruction">
+                            Break the following sentence into individual tokens.
+                        </p>
+
+                    </div>
+
+                    <div class="question-counter">
+
+                        Question
+
+                        <span id="currentQuestion">
+                            1
+                        </span>
+
+                        of 5
+
+                    </div>
+
+                </div>
+
+
+                <!-- INSTRUCTIONS -->
+
+                <div class="instruction-box">
+
+                    <strong>
+                        How to answer
+                    </strong>
+
+                    <p>
+                        Copy the statement the question and separate every token using a comma.
+                        Treat punctuation marks such as
+                        <span><strong>. , ! ? ( )</strong></span>
+                        as separate tokens.
+                    </p>
+
+                    <div class="example-answer">
+
+                        <span>Example:</span>
+
+                        <code>
+                            Hello, ,, world, !
+                        </code>
+
+                    </div>
+
+                </div>
+
+
+                <!-- QUESTION WITH COPY BUTTON -->
+
+                <div class="question-wrapper">
+
+                    <div
+                        class="question-box"
+                        id="questionBox"
+                    >
+                        "Artificial Intelligence is changing the world!"
+                    </div>
+
+
+                    <button
+                        class="copy-button"
+                        onclick="copyQuestion()"
+                        id="copyButton"
+                        title="Copy sentence"
+                    >
+                        📋 Copy
+                    </button>
+
+                </div>
+
+
+                <!-- STUDENT ANSWER -->
+
+                <input
+                    type="text"
+                    id="studentAnswer"
+                    placeholder="Example: Artificial, Intelligence, is, changing..."
+                    autocomplete="off"
+                >
+
+
+                <!-- CHECK ANSWER -->
+
+                <button
+                    onclick="checkAnswer()"
+                    id="checkButton"
+                >
+                    Check Answer
+                </button>
+
+
+                <!-- FEEDBACK -->
+
+                <div
+                    id="feedback"
+                    class="feedback"
+                ></div>
+
+
+                <!-- QUESTION NAVIGATION -->
+
+                <div class="question-navigation">
+
+                    <button
+                        onclick="previousQuestion()"
+                        id="previousButton"
+                        class="navigation-button previous-button"
+                    >
+                        ← Previous
+                    </button>
+
+
+                    <button
+                        onclick="nextQuestion()"
+                        id="nextButton"
+                        class="navigation-button next-button"
+                    >
+                        Next →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

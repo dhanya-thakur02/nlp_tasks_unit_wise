@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constituency Parsing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SYNTACTIC PROCESSING</span>
+    </div>
+
+    <h1>Constituency Parsing</h1>
+    <p>
+        Learn how a sentence is split into nested phrases such as noun phrases and verb phrases, and how a parse tree shows them. Read the four short explanations, try the warm-up, then complete the 10 tasks (match the column, select all that apply, multiple choice, put in order, and click the right node in a tree), which go from easy to hard.
+    </p>
+</header>
+
+<main>
+
+    <!-- ===== LEARN 1: CONSTITUENTS ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: CONSTITUENTS</p>
+        <div class="concept-card learn-card">
+            <h2>A constituent is a group of words that acts as one unit</h2>
+            <p>
+                Words in a sentence are not just a flat list. Some words belong together.
+                In "the small dog chased the cat", the words <strong>the small dog</strong> belong together,
+                but <em>dog chased</em> do not. A group that belongs together is a <strong>constituent</strong>,
+                or a <strong>phrase</strong>.
+            </p>
+
+            <div class="cons" aria-label="the small dog is a noun phrase and chased the cat is a verb phrase">
+                <span class="c c-np">the small dog<small>NP</small></span>
+                <span class="c c-vp">chased the cat<small>VP</small></span>
+            </div>
+
+            <h3 class="learn-sub">Two quick tests for a constituent</h3>
+            <p><b>Replace test:</b> can one short word take its place?</p>
+            <div class="swap">
+                <span><span class="hl">the small dog</span> chased the cat</span><span class="arrow-s">→</span><span><span class="hl2">It</span> chased the cat</span>
+            </div>
+            <p><b>Answer test:</b> can it stand alone as an answer?</p>
+            <div class="swap">
+                <span>Who chased the cat?</span><span class="arrow-s">→</span><span class="hl">The small dog.</span>
+            </div>
+
+            <div class="tagkey">
+                <span><b>S</b> sentence: the dog slept</span>
+                <span><b>NP</b> noun phrase: the small dog</span>
+                <span><b>VP</b> verb phrase: chased the cat</span>
+                <span><b>PP</b> prepositional phrase: with a telescope</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LEARN 2: TREES AND BRACKETS ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: PARSE TREES</p>
+        <div class="concept-card learn-card">
+            <h2>Constituency parsing builds a tree of nested phrases</h2>
+            <p>
+                <strong>Constituency parsing</strong> finds every constituent in a sentence and shows how they nest.
+                The result is a <strong>parse tree</strong>: the words are at the bottom, and each phrase label sits above the words it covers.
+            </p>
+
+            <div class="tree-wrap" data-tree="(S (NP (Det the) (N dog)) (VP (V chased) (NP (Det the) (N cat))))" aria-label="Parse tree of the dog chased the cat"></div>
+
+            <p>The same tree can be written with brackets:</p>
+            <div class="bracket">(<b>S</b> (<b>NP</b> (<b>Det</b> <em>the</em>) (<b>N</b> <em>dog</em>)) (<b>VP</b> (<b>V</b> <em>chased</em>) (<b>NP</b> (<b>Det</b> <em>the</em>) (<b>N</b> <em>cat</em>))))</div>
+
+            <ol class="steps">
+                <li>Each pair of brackets is <b>one constituent</b>, and its label comes first.</li>
+                <li>Read upwards: Det + N make an <b>NP</b>, V + NP make a <b>VP</b>, NP + VP make an <b>S</b>.</li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ===== LEARN 3: TOP-DOWN / BOTTOM-UP ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: HOW PARSERS WORK</p>
+        <div class="concept-card learn-card">
+            <h2>Top-down or bottom-up?</h2>
+            <p>A parser can build the tree in two directions. Both end with the same tree.</p>
+
+            <div class="part-grid">
+                <div class="part part-n"><div class="pname">Top-down</div><div class="pex">S ⇒ NP VP ⇒ …</div><p>Start at S and use rules to expand downwards until the words match the sentence.</p></div>
+                <div class="part part-t"><div class="pname">Bottom-up</div><div class="pex">the → Det, dog → N, …</div><p>Start with the words, label them, and combine them upwards until you reach S.</p></div>
+            </div>
+
+            <p class="tip">
+                <strong>Tip:</strong> the CKY algorithm is a bottom-up parser. It fills a table with the phrases that fit each span of words.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== LEARN 4: AMBIGUITY ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: AMBIGUITY</p>
+        <div class="concept-card learn-card">
+            <h2>One sentence can have two trees</h2>
+            <p>
+                "the girl saw the man with a telescope" has two valid parses. The phrase
+                <strong>with a telescope</strong> can attach to the verb phrase or to the noun phrase, and the meaning changes.
+            </p>
+
+            <div class="tree-cap">Parse A <span>: the PP attaches to the VP</span></div>
+            <div class="tree-wrap" data-tree="(S (NP (Det the) (N girl)) (VP (VP (V saw) (NP (Det the) (N man))) (PP (P with) (NP (Det a) (N telescope)))))" aria-label="Parse A: the PP attaches to the VP"></div>
+            <p class="tree-cap"><span>The girl used a telescope to see the man.</span></p>
+
+            <div class="tree-cap">Parse B <span>: the PP attaches to the NP</span></div>
+            <div class="tree-wrap" data-tree="(S (NP (Det the) (N girl)) (VP (V saw) (NP (NP (Det the) (N man)) (PP (P with) (NP (Det a) (N telescope))))))" aria-label="Parse B: the PP attaches to the NP"></div>
+            <p class="tree-cap"><span>The man has the telescope.</span></p>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Click the words that form the subject noun phrase</h2>
+            <p>
+                In "the small dog chased the cat", click every word that belongs to the <strong>subject</strong> noun phrase (the one doing the chasing), then check your selection. Click a selected word again to deselect it.
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>Constituency Parsing Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

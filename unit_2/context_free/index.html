@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context-Free Grammars</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+    <div class="tags">
+        <span class="badge">NLP SERIES</span>
+        <span class="category">SYNTACTIC PROCESSING</span>
+    </div>
+
+    <h1>Context-Free Grammars</h1>
+    <p>
+        Learn how a small set of rewrite rules can describe which sentences are allowed in a language.
+        Read the three short explanations, try the warm-up, then complete the 10 tasks
+        (match the column, select all that apply, multiple choice, and put the steps in order),
+        which go from easy to hard.
+    </p>
+</header>
+
+<main>
+
+    <!-- ===== LEARN 1: WHAT IS A CFG ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: THE IDEA</p>
+        <div class="concept-card learn-card">
+            <h2>A CFG is a set of rewrite rules</h2>
+            <p>
+                A <strong>context-free grammar (CFG)</strong> describes the structure of sentences using rules.
+                Each rule says that one symbol can be <strong>rewritten</strong> as other symbols.
+                Read the arrow as "can be rewritten as", and the bar <b>|</b> as "or".
+            </p>
+
+            <div class="grammar" aria-label="Grammar G">
+                <div class="grammar-label">Example grammar G</div>
+                <div class="rules">
+                    <span class="rule"><b>S</b> → NP VP</span>
+                    <span class="rule"><b>NP</b> → Det N</span>
+                    <span class="rule"><b>VP</b> → V | V NP</span>
+                    <span class="rule"><b>Det</b> → <em>the</em> | <em>a</em></span>
+                    <span class="rule"><b>N</b> → <em>dog</em> | <em>cat</em> | <em>bird</em></span>
+                    <span class="rule"><b>V</b> → <em>saw</em> | <em>slept</em></span>
+                </div>
+            </div>
+
+            <div class="tagkey">
+                <span><b>S</b> sentence</span>
+                <span><b>NP</b> noun phrase: the dog</span>
+                <span><b>VP</b> verb phrase: slept</span>
+                <span><b>Det</b> determiner: the, a</span>
+                <span><b>N</b> noun: dog, cat</span>
+                <span><b>V</b> verb: saw, slept</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LEARN 2: FOUR PARTS ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: THE FOUR PARTS</p>
+        <div class="concept-card learn-card">
+            <h2>Every CFG has four parts</h2>
+
+            <div class="part-grid">
+                <div class="part part-t"><div class="pname">Terminals</div><div class="pex">the, dog, slept</div><p>The real words. They are final and never get rewritten.</p></div>
+                <div class="part part-n"><div class="pname">Non-terminals</div><div class="pex">S, NP, VP, Det, N, V</div><p>Categories. Each one is rewritten using a rule.</p></div>
+                <div class="part part-s"><div class="pname">Start symbol</div><div class="pex">S</div><p>Every sentence is built starting from here.</p></div>
+                <div class="part part-r"><div class="pname">Production rules</div><div class="pex">NP → Det N</div><p>Each rule rewrites one symbol as a list of symbols.</p></div>
+            </div>
+
+            <p class="tip">
+                <strong>Why "context-free"?</strong> The left side of every rule is a single symbol. So NP is rewritten
+                the same way wherever it appears, whatever words are around it.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== LEARN 3: DERIVATIONS ===== -->
+    <section class="section">
+        <p class="section-label">LEARN: DERIVATIONS</p>
+        <div class="concept-card learn-card">
+            <h2>Building a sentence step by step</h2>
+            <p>
+                Start with <strong>S</strong>. Replace the leftmost non-terminal using a rule, and repeat
+                until only words are left. This chain of steps is called a <strong>derivation</strong>.
+                If a sentence has a derivation, the grammar <strong>accepts</strong> it.
+            </p>
+
+            <div class="deriv" aria-label="Derivation of the dog slept">
+                <div class="deriv-row"><span class="ar"></span><span class="form">S</span><span class="why">start</span></div>
+                <div class="deriv-row"><span class="ar">⇒</span><span class="form">NP VP</span><span class="why">S → NP VP</span></div>
+                <div class="deriv-row"><span class="ar">⇒</span><span class="form">Det N VP</span><span class="why">NP → Det N</span></div>
+                <div class="deriv-row"><span class="ar">⇒</span><span class="form"><i>the</i> N VP</span><span class="why">Det → the</span></div>
+                <div class="deriv-row"><span class="ar">⇒</span><span class="form"><i>the dog</i> VP</span><span class="why">N → dog</span></div>
+                <div class="deriv-row"><span class="ar">⇒</span><span class="form"><i>the dog</i> V</span><span class="why">VP → V</span></div>
+                <div class="deriv-row final"><span class="ar">⇒</span><span class="form"><i>the dog slept</i></span><span class="why">V → slept</span></div>
+            </div>
+
+            <h3 class="learn-sub">The same derivation as a tree</h3>
+            <p>A <strong>parse tree</strong> shows the structure: S at the top, the words at the bottom.</p>
+
+            <div class="tree-wrap">
+                <svg class="tree-svg" viewBox="0 0 380 236" role="img" aria-label="Parse tree: S splits into NP and VP. NP splits into Det (the) and N (dog). VP has V (slept).">
+                    <line x1="190" y1="34" x2="110" y2="78"/>
+                    <line x1="190" y1="34" x2="290" y2="78"/>
+                    <line x1="110" y1="98" x2="70" y2="138"/>
+                    <line x1="110" y1="98" x2="150" y2="138"/>
+                    <line x1="290" y1="98" x2="290" y2="138"/>
+                    <line x1="70" y1="158" x2="70" y2="196"/>
+                    <line x1="150" y1="158" x2="150" y2="196"/>
+                    <line x1="290" y1="158" x2="290" y2="196"/>
+                    <rect class="pill" x="165" y="10" width="50" height="26" rx="13"/><text class="nt" x="190" y="29">S</text>
+                    <rect class="pill" x="80" y="72" width="60" height="26" rx="13"/><text class="nt" x="110" y="91">NP</text>
+                    <rect class="pill" x="260" y="72" width="60" height="26" rx="13"/><text class="nt" x="290" y="91">VP</text>
+                    <rect class="pill" x="40" y="134" width="60" height="26" rx="13"/><text class="nt" x="70" y="153">Det</text>
+                    <rect class="pill" x="125" y="134" width="50" height="26" rx="13"/><text class="nt" x="150" y="153">N</text>
+                    <rect class="pill" x="270" y="134" width="40" height="26" rx="13"/><text class="nt" x="290" y="153">V</text>
+                    <rect class="pill-t" x="38" y="198" width="64" height="26" rx="13"/><text class="tm" x="70" y="217">the</text>
+                    <rect class="pill-t" x="116" y="198" width="68" height="26" rx="13"/><text class="tm" x="150" y="217">dog</text>
+                    <rect class="pill-t" x="250" y="198" width="80" height="26" rx="13"/><text class="tm" x="290" y="217">slept</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">WARM-UP</p>
+        <div class="concept-card interactive-card">
+            <h2>Click the symbols that can still be rewritten</h2>
+            <p>
+                Using grammar G, we have already rewritten S three times and reached <strong>the N VP</strong>.
+                Click every symbol that still needs to be rewritten, then check your selection.
+                Click a selected symbol again to deselect it.
+            </p>
+
+            <div class="sentence-selector" id="practiceSentence"></div>
+            <div class="selection-legend">
+                <span><i class="legend-dot selected-dot"></i> Selected</span>
+                <span><i class="legend-dot content-dot"></i> Not selected</span>
+            </div>
+            <button onclick="checkPractice()">Check Selection</button>
+            <div id="practiceFeedback" class="feedback"></div>
+            <div id="practiceResult" class="practice-result"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <p class="section-label">YOUR TASK</p>
+        <div class="concept-card task-card">
+            <div class="task-header">
+                <div>
+                    <h2>Context-Free Grammars Challenge</h2>
+                    <p class="task-instruction" id="questionInstruction"></p>
+                </div>
+                <div class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></div>
+            </div>
+
+            <div class="level-key">
+                <span><i style="background:#2e9d5b"></i>Easy</span>
+                <span><i style="background:#d08a1f"></i>Medium</span>
+                <span><i style="background:#d6455a"></i>Hard</span>
+            </div>
+            <div class="progress-strip" id="progressStrip" role="group" aria-label="Jump to a question"></div>
+
+            <div class="question-box" id="questionBox"></div>
+            <div id="taskArea"></div>
+            <div class="selection-status" id="selectionStatus"></div>
+
+            <button onclick="checkAnswer()" id="checkButton">Check Answer</button>
+            <div id="feedback" class="feedback"></div>
+            <div id="explainBox" class="explain-box"></div>
+
+            <div class="question-navigation">
+                <button onclick="previousQuestion()" id="previousButton" class="navigation-button previous-button">← Previous</button>
+                <button onclick="nextQuestion()" id="nextButton" class="navigation-button next-button">Next →</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
